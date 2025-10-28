@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARCUS SHHHHH</title>
+    <link rel="stylesheet" href="css_files/pat.css">
+</head>
+<body>
+
+    <div id="slideshow-background">
+        <img src="pictures/gad.jpg" alt="Background Slide 1" class="slide">
+        <img src="pictures/nad.jpg" alt="Background Slide 2" class="slide">
+        <img src="pictures/sad.jpg" alt="Background Slide 3" class="slide">
+    </div>
+
+    <div class="blurred-overlay"></div>
+
+    <div id="audio-prompt-overlay">
+        <div class="prompt-content">
+            <h2>Audio Required!</h2>
+            <p>This page features a dynamic audio visualizer. Please click 'Start' to enable the background music and the visual effect.</p>
+            <button id="start-audio-button">Start Music & Visualizer</button>
+        </div>
+    </div>
+
+    <div class="main-content-wrapper"> 
+        <div class="main-content">
+            
+            <div id="logo-container" class="logo-sprout-area fade-target">
+                <img src="pictures/s_logo.png" alt="Company Logo" class="main-logo clickable-logo fade-target">
+            </div>
+
+            <div id="title-container" class="fade-target">
+                <h1>SCOPED</h1> 
+            </div>
+            
+            <canvas id="audio-visualizer"></canvas>
+
+        </div>
+    </div>
+
+    <div id="credits-scene">
+        <p class="credit-line">Developed by :MARCUS POGI</p>
+        <p class="credit-line">Special Thanks to :MARCUS POGI</p>
+        <p class="credit-line">Music by :BLEEEEE</p>
+    </div>
+    
+    <audio id="background-audio" src="music/mama.mp3" loop></audio>
+
+    <script src="java_files/jos.js"></script>
+</body>
+</html>

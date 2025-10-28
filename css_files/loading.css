@@ -1,0 +1,87 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    background-color: #1a1a1a;
+    color: white;
+    font-family: sans-serif;
+    text-align: center;
+}
+
+.loader-container {
+    padding: 20px;
+    width: 80%; /* Limit width on desktop */
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 0.5em;
+}
+
+        .progress-bar {
+            width: 100%;
+            height: 25px; /* Slightly taller */
+            background-color: rgba(255, 255, 255, 0.1); /* Lighter track */
+            border-radius: 12.5px;
+            overflow: hidden; 
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+/* --- Sliding Progress Bar Styles --- */
+        .fill {
+            height: 100%;
+            width: 0%; /* Starts at 0 */
+            
+            /* CRITICAL FIX 1: RAINBOW GRADIENT */
+            /* Using a linear gradient for the multi-color effect */
+            background-image: 
+                /* Layer 2: Moving transparent stripes (the "move animation") */
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255, 255, 255, 0.15),
+                    rgba(255, 255, 255, 0.15) 10px,
+                    transparent 10px,
+                    transparent 20px
+                ),
+                /* Layer 1: The Rainbow color base */
+                linear-gradient(
+                    to right, 
+                    #ff0000, /* Red */
+                    #ff7f00, /* Orange */
+                    #ffff00, /* Yellow */
+                    #00ff00, /* Green */
+                    #007fff, /* Blue */
+                    #4b0082, /* Indigo */
+                    #9400d3  /* Violet */
+                );
+            
+            background-size: 20px 20px, 100% 100%; /* Stripe size, then Rainbow size */
+            
+            /* Add both the filling animation and the moving stripes animation */
+            animation: 
+                slide-fill 10s linear forwards, /* Increased time for slower fill */
+                move-stripes 0.8s linear infinite; /* CRITICAL FIX 2: Perpetual move animation */
+        }
+
+        #progress-text {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        /* Keyframe for the sliding animation (fill) */
+        @keyframes slide-fill {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        /* Keyframe for the moving stripes animation */
+        @keyframes move-stripes {
+            to { background-position: 20px 0, 0 0; } /* Shift the stripe layer (first background-position) */
+        }

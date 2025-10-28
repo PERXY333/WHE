@@ -1,0 +1,358 @@
+/* --- BASE STYLES --- */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #111111; 
+    color: #333333; 
+    text-align: center;
+    position: relative; 
+    overflow-x: hidden; 
+}
+
+/* ---------------------------------------------------- */
+/* --- SLIDESHOW BACKGROUND STYLES (LAYER 0) --- */
+/* ---------------------------------------------------- */
+#slideshow-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw; 
+    height: 100vh;
+    overflow: hidden;
+    z-index: 0; 
+    opacity: 0.5; 
+}
+
+.slide {
+    position: absolute;
+    width: 100%; 
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover; 
+    opacity: 0; 
+    
+    transform: scale(1.1) translateX(5%); 
+    
+    animation: 
+        slide-fade 60s linear infinite, 
+        slide-move 20s linear infinite alternate;
+}
+
+/* Set start times for each slide */
+.slide:nth-child(1) { animation-delay: 0s, 0s; }
+.slide:nth-child(2) { animation-delay: -20s, -20s; }
+.slide:nth-child(3) { animation-delay: -40s, -40s; }
+
+/* 1. SLOW MOVEMENT (Alternating Smooth Film Strip) */
+@keyframes slide-move {
+    0% { transform: scale(1.1) translateX(5%); } 
+    100% { transform: scale(1.1) translateX(-5%); } 
+}
+
+/* 2. FADE/SLIDESHOW (Smoother Cross-fade) */
+@keyframes slide-fade {
+    0% { opacity: 1; }
+    31% { opacity: 1; }  
+    35% { opacity: 0; }  
+    
+    35.1% { opacity: 0; } 
+    64% { opacity: 0; } 
+    
+    68% { opacity: 0; }
+    97% { opacity: 0; }
+    100% { opacity: 1; } 
+}
+
+/* ---------------------------------------------------- */
+/* --- BLUR EFFECT STYLES (LAYER 9) --- */
+/* ---------------------------------------------------- */
+.blurred-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.2); 
+    backdrop-filter: blur(5px); 
+    -webkit-backdrop-filter: blur(5px); 
+    z-index: 9; 
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 0.5s ease-in-out;
+}
+
+.blurred-overlay.active {
+    opacity: 1; 
+    pointer-events: auto; 
+}
+
+/* ---------------------------------------------------- */
+/* --- AUDIO VISUALIZER (LAYER 8) --- */
+/* ---------------------------------------------------- */
+#audio-visualizer {
+    position: fixed; 
+    bottom: 0;
+    left: 0;
+    width: 100%; 
+    height: 100px; 
+    margin: 0; 
+    z-index: 8; 
+    pointer-events: none; 
+}
+
+/* ---------------------------------------------------- */
+/* --- MAIN CONTENT & LAYOUT (LAYER 10) --- */
+/* ---------------------------------------------------- */
+.main-content-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    position: relative; 
+    z-index: 10; 
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; 
+    min-height: 100px; 
+    z-index: 11; 
+}
+
+/* ---------------------------------------------------- */
+/* --- INTRO & FADE EFFECTS --- */
+/* ---------------------------------------------------- */
+.fade-target {
+    opacity: 0;
+    transition: opacity 2.0s ease-in-out; 
+}
+
+.fade-target.show {
+    opacity: 1;
+}
+
+#title-container {
+    margin-top: 15px; 
+    transition: opacity 2.0s ease-out; 
+}
+
+#title-container.active {
+    opacity: 0; 
+}
+
+h1 {
+    color: #fefefe; 
+    /* UPDATED: Changed invalid box-shadow to a visible white text-shadow for a glow effect */
+    text-shadow: 0 0 15px rgba(254, 0, 0, 0.9);
+    font-size: 2.2em;
+    margin: 0; 
+}
+
+/* ---------------------------------------------------- */
+/* --- LOGO INTERACTION STYLES --- */
+/* ---------------------------------------------------- */
+.main-logo {
+    width: 100px; 
+    height: auto;
+    cursor: pointer;
+    transition: transform 2.0s cubic-bezier(0.68, -0.55, 0.265, 1.55), filter 0.3s ease-in-out; 
+    z-index: 10; 
+}
+
+.main-logo:hover {
+    filter: brightness(1.1);
+}
+
+.main-logo.active {
+    transform: scale(2.0); 
+}
+
+/* ---------------------------------------------------- */
+/* --- MENU ITEM STYLING (.item-box) --- */
+/* ---------------------------------------------------- */
+.item-box {
+    position: absolute; 
+    width: 200px; 
+    height: 60px; 
+    padding: 5px 10px;
+    background-color: #ff6347; 
+    border-radius: 8px; 
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    font-size: 1.0em;
+    color: white;
+    font-weight: bold;
+    cursor: pointer; 
+    
+    opacity: 0; 
+    transform: translate(0, 0); 
+    
+    transition: transform 0.8s ease-out, opacity 0.8s ease-out, background-color 0.2s ease-in-out; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    z-index: 12; 
+}
+
+.item-box.visible {
+    opacity: 1;
+}
+
+.item-box:hover {
+    background-color: #ff4500; 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); 
+}
+
+.item-image {
+    width: 40px; 
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 5px; 
+    object-fit: cover; 
+}
+
+/* ---------------------------------------------------- */
+/* --- RIPPLE EFFECT STYLES --- */
+/* ---------------------------------------------------- */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: rgba(0, 255, 247, 0.3); 
+    transform: translate(-50%, -50%); 
+    pointer-events: none; 
+    z-index: 5; 
+    animation: ripple-grow 0.6s ease-out forwards; 
+}
+
+@keyframes ripple-grow {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(100); 
+        opacity: 0;
+    }
+}
+
+/* ---------------------------------------------------- */
+/* --- AUDIO PROMPT OVERLAY STYLES (LAYER 999) --- */
+/* ---------------------------------------------------- */
+#audio-prompt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(229, 216, 237, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999; 
+    transition: opacity 0.5s ease-out, visibility 0s linear 0.5s; 
+}
+
+.prompt-content {
+    background-color: white;
+    padding: 40px 50px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    text-align: center;
+}
+
+#start-audio-button {
+    background-color: #6a0dad; 
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin-top: 20px;
+    border-radius: 6px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#start-audio-button:hover {
+    background-color: #550a8c;
+}
+
+#audio-prompt-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none; 
+    transition: opacity 0.5s ease-out, visibility 0s linear 0.5s;
+}
+
+/* ---------------------------------------------------- */
+/* --- NEW: CREDITS SCENE STYLES --- */
+/* ---------------------------------------------------- */
+#credits-scene {
+    position: fixed;
+    /* REPOSITIONING: Change bottom to top */
+    top: 5vh; 
+    right: 5vw;  
+    width: 250px; 
+    /* Set a static height suitable for displaying one line of text clearly */
+    height: 30px; 
+    overflow: hidden; 
+    text-align: right;
+    pointer-events: none; 
+    z-index: 900; 
+    color: #ffffff; 
+    font-size: 0.9em;
+    font-weight: 300;
+    line-height: 1.4;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 1); 
+}
+
+.credit-line {
+    position: absolute; 
+    width: 100%;
+    /* Pin to the top of the container */
+    top: 0; 
+    opacity: 0;
+    margin: 0; 
+    
+    /* ANIMATION CHANGE: Use the new simple fade keyframe */
+    animation: credits-fade 15s linear infinite; 
+}
+
+/* Individual delays for each credit line (5s duration per item, 15s total loop) */
+.credit-line:nth-child(1) { animation-delay: 0s; }
+.credit-line:nth-child(2) { animation-delay: 5s; } 
+.credit-line:nth-child(3) { animation-delay: 10s; } 
+
+
+/* NEW KEYFRAMES for simple fade-in/fade-out */
+@keyframes credits-fade {
+    /* 0% - 5%: Start invisible and fade in */
+    0% { opacity: 0; }
+    5% { opacity: 1; }
+    
+    /* 5% - 30%: Hold visible (main display time) */
+    30% { opacity: 1; } 
+    
+    /* 30% - 33.33%: Fade out (cross-fade period) */
+    33.33% { opacity: 0; } 
+    
+    /* 33.33% - 100%: Stay invisible until the loop repeats */
+    100% { opacity: 0; } 
+}
